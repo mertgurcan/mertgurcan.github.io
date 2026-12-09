@@ -1,0 +1,53 @@
+:root {
+  --paper: #F5F0E6;
+  --paper-raised: #FBF8F1;
+  --ink: #1C2436;
+  --ink-soft: #4A5368;
+  --accent: #22305A;
+  --line: #E2D9C6;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16181F;
+    --paper-raised: #1E212A;
+    --ink: #ECE6D8;
+    --ink-soft: #A9A493;
+    --accent: #A9B8E8;
+    --line: #2C303B;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 40px 22px 64px; }
+h1, h2, h3 { font-family: "New York", ui-serif, Georgia, "Times New Roman", serif; line-height: 1.25; }
+h1 { font-size: 34px; margin: 8px 0 4px; }
+h2 { font-size: 22px; margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 24px 0 4px; }
+p, li { color: var(--ink); }
+.muted { color: var(--ink-soft); font-size: 15px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
+.top a.home { text-decoration: none; font-family: "New York", ui-serif, Georgia, serif; font-weight: 700; font-size: 18px; color: var(--ink); }
+.langs a { margin-left: 10px; }
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.card ul { margin: 6px 0 0; padding-left: 20px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+footer { margin-top: 48px; font-size: 14px; color: var(--ink-soft); }
+.drop { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); vertical-align: -1px; margin-right: 8px; }
+/* language switching: English by default, Turkish via ?lang=tr or a Turkish browser */
+html:not([data-lang="tr"]) article[lang="tr"] { display: none; }
+html[data-lang="tr"] article[lang="en"] { display: none; }

@@ -3,17 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mert Gürcan — iOS apps</title>
-<link rel="stylesheet" href="assets/site.css">
+<title>Mert Gürcan</title>
+<meta name="description" content="iOS developer since 2019. Small apps for different moments of the day: TazeHava, Depolog, Paper, Pen, Sudoku! and Seepwise.">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mertgurcan.github.io/">
+<meta property="og:title" content="Mert Gürcan, iOS geliştirici">
+<meta property="og:description" content="2019’dan beri günün farklı anları için küçük uygulamalar geliştiriyorum: TazeHava, Depolog, Paper, Pen, Sudoku! ve Seepwise.">
+<meta property="og:image" content="https://mertgurcan.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mavi gökyüzü altında renkli bir mahalle ve Mert Gürcan yazısı">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Familjen;src:url(assets/fonts/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:Familjen;src:url(assets/fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:Pencil;src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--g:max(5vw,16px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#0C1233;color:#171A26;font:18px/1.5 Familjen,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html:not([data-lang=tr]) body [lang=tr],html[data-lang=tr] body [lang=en]{display:none}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,p{margin:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Saate göre renkler */
+[data-phase=dawn]{--s1:#A9C6E8;--s2:#FFDDB3;--t:#2A2144;--m1:#D8BCCB;--m2:#B79BB6;--h1:#C39A86;--h2:#A67E70;--w1:#F2D6B8;--w2:#C79F8B;--r1:#C2573F;--r2:#9C4131;--b1:#F6DEC8;--b2:#E3BFA8;--b3:#CDB3B8;--win:#8D7390;--g1:#6E5A6E;--sun:#FFC45C;--glow:#FFE0A3}
+[data-phase=day]{--s1:#74BDEB;--s2:#DDF0F4;--t:#0B2540;--m1:#B4D2DF;--m2:#93B8C6;--h1:#D3BC83;--h2:#B59C66;--w1:#F0E1C0;--w2:#C6AF86;--r1:#CF573C;--r2:#A8422D;--b1:#FBF1DF;--b2:#EDD5B2;--b3:#DCE1E4;--win:#6E8DA3;--g1:#5C7B4C;--sun:#FFD84D;--glow:#FFEFA8}
+[data-phase=dusk]{--s1:#3A3D78;--s2:#FF9A62;--t:#FFF3E4;--m1:#A3617A;--m2:#7C4A71;--h1:#6A4061;--h2:#523152;--w1:#D98B6B;--w2:#8E5264;--r1:#A03F43;--r2:#74303F;--b1:#8A5570;--b2:#6D4467;--b3:#5A3B62;--win:#FFCF7A;--g1:#372348;--sun:#FF7043;--glow:#FFA36B}
+[data-phase=night]{--s1:#0C1233;--s2:#33438A;--t:#F4EFE0;--m1:#2A387A;--m2:#223069;--h1:#1D2959;--h2:#17214A;--w1:#5A639B;--w2:#363F78;--r1:#3A2F5C;--r2:#2C2549;--b1:#252F63;--b2:#1F2856;--b3:#1A224B;--win:#FFD27A;--g1:#0C1233;--sun:#F6EDCB;--glow:#51609F}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;color:var(--t);background:linear-gradient(var(--s1) 38%,var(--s2) 78%);min-height:500px;height:min(62svh,580px);padding:12px var(--g) 0;transition:color .5s}
+.scene{display:block;width:100%}
+.hero .scene{overflow:visible;position:absolute;left:0;bottom:0;height:45%;z-index:-1}
+.scene path,.scene rect,.scene circle,.scene polygon{transition:fill .5s}
+#sun{position:absolute;z-index:-2;width:clamp(54px,6.4vw,94px);aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:0 0 0 clamp(10px,1.3vw,19px) color-mix(in srgb,var(--glow) 38%,transparent);transform:translate(-50%,-50%)}
+#moon{position:absolute;inset:0;border-radius:50%;opacity:0;background:radial-gradient(circle at 30% 34%,#DDD2A8 0 9%,transparent 9.500%),radial-gradient(circle at 62% 60%,#DDD2A8 0 13%,transparent 13.500%),radial-gradient(circle at 66% 26%,#DDD2A8 0 6%,transparent 6.500%)}
+[data-phase=night] #moon{opacity:1}
+#sky{position:absolute;inset:0;width:100%;height:70%;z-index:-3}
+#sky .star{fill:#F4EFE0;opacity:0}[data-phase=night] #sky .star{opacity:.85}
+.cloud{position:absolute;z-index:-2;width:clamp(110px,15vw,220px);fill:#fff;opacity:.85}
+[data-phase=dusk] .cloud{fill:#C97C86;opacity:.6}[data-phase=night] .cloud{opacity:0}
+nav{display:flex;align-items:center;gap:0 24px;font-weight:600}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{margin-left:auto;display:flex}.lang a{padding:0 10px}.lang a[aria-current=true]{text-decoration:underline;text-decoration-thickness:2px}
+h1{font-size:clamp(66px,min(9vw,15svh),128px);line-height:.84;letter-spacing:-.045em;font-weight:700;margin:clamp(8px,1vw,14px) 0 0 -.05em}
+.hero>p{font-size:clamp(19px,1.7vw,24px);line-height:1.28;font-weight:500;max-width:min(25em,82%);margin-top:clamp(14px,1.3vw,20px);text-wrap:balance}
+
+/* Uygulamalar: hepsi aynı kalıpta */
+.app{position:relative;padding:clamp(56px,7vw,104px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,7vw,112px);align-items:center;overflow-x:clip}
+.app>div:first-child{display:grid;gap:18px;justify-items:start}
+.app:nth-of-type(even)>div:first-child{order:2}
+.when{font-weight:600;font-size:19px}
+h2{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.app p:not(.when){font-size:clamp(18px,1.5vw,21px);max-width:27em;text-wrap:pretty}
+.go{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:6px}
+.go a{display:inline-flex;align-items:center;min-height:48px}
+.go a.btn{padding:0 22px;border-radius:8px;background:var(--k);color:var(--on);font-weight:600;text-decoration:none}
+.soon{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;border:2px dashed currentColor;font-weight:600}
+.pic{justify-self:center;width:100%;max-width:520px}.pic svg{display:block;width:100%;overflow:visible}
+#tazehava{background:#9BD3EF;color:#0B2540;--k:#0B2540;--on:#fff}
+#depolog{background:#FF7A2F;color:#0A0A0C;--k:#0A0A0C;--on:#fff;padding-bottom:clamp(170px,17vw,230px)}
+#sudoku{background:#FDFCF7;color:#1A1A1A;--k:#1A1A1A;--on:#FDFCF7}
+#seepwise{background:#22305A;color:#F5F0E6;--k:#F5F0E6;--on:#1C2436}
+
+/* Biraz da ben */
+.me{border-bottom:14px solid #8FBB82;background:#BFDDB0;color:#16301F;padding:clamp(48px,5vw,76px) var(--g) 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(32px,7vw,112px);align-items:end;overflow-x:clip}
+.me>div{padding-bottom:clamp(48px,5vw,76px)}
+.me h2{font-size:clamp(34px,3.900vw,54px)}
+.me p{font-size:clamp(18px,1.600vw,22px);line-height:1.45;max-width:28em;margin-top:16px;text-wrap:pretty}
+.me svg{display:block;justify-self:center;width:min(100%,440px);overflow:visible}
+
+/* Çalıştığım yerler ve nasıl çalıştığım */
+.work{position:relative;background:#FFCB57;color:#2B1B08;padding:clamp(44px,4.800vw,72px) var(--g) clamp(66px,6vw,88px);display:grid;grid-template-columns:minmax(340px,.8fr) minmax(0,1.2fr);gap:44px clamp(32px,7vw,112px);align-items:start;overflow-x:clip}
+.work h2{font-size:clamp(34px,3.900vw,54px)}
+.work>div:first-child h2{font-size:clamp(28px,2.900vw,40px);line-height:1.4}
+.work p{font-size:clamp(18px,1.5vw,21px);max-width:27em;margin-top:14px;text-wrap:pretty}
+.work>div:first-child p{font-size:18px;margin-top:8px}
+.jobs{list-style:none;margin:16px 0 0;padding:0}
+.jobs li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:11px 0;border-top:2px solid #2B1B08}
+.jobs li:last-child{border-bottom:2px solid #2B1B08}
+.jobs b{font-size:clamp(19px,1.600vw,22px);line-height:1.2;letter-spacing:-.015em}
+.jobs b small{display:block;font-size:16px;font-weight:400;line-height:1.35;letter-spacing:0;margin-top:2px}
+.jobs time{font-size:16px}
+.ways{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px;font-size:clamp(18px,1.600vw,20px);line-height:1.5}
+.ways li{text-wrap:pretty}
+.ways b{display:block;text-wrap:balance;font-size:clamp(21px,1.900vw,25px);line-height:1.25;letter-spacing:-.01em;margin-bottom:4px}
+.plank{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(#A8602F 0 9px,#7E431D 9px)}
+.desk{position:absolute;left:var(--g);bottom:23px}
+.desk svg{display:block;width:clamp(270px,27vw,370px);overflow:visible}
+.notes{list-style:none;margin:0 0 20px;padding:0;display:flex;gap:clamp(8px,1vw,14px)}
+.notes li{width:clamp(100px,10vw,136px);min-height:84px;padding:12px 10px 10px;display:flex;flex-direction:column;justify-content:space-between;background:#FFFDF8;box-shadow:3px 5px 0 #E3A936;font-size:15px;line-height:1.2}
+.notes li:nth-child(1){transform:rotate(-2.500deg)}.notes li:nth-child(2){background:#BFE3F2;transform:rotate(1.500deg)}.notes li:nth-child(3){transform:rotate(-1deg)}
+.notes b{font-size:17px;line-height:1.1;letter-spacing:-.01em}
+
+.slip{position:relative;width:min(100%,350px);margin:0 auto;padding:30px 0 8px}
+.paper{background:#FFFDF8;color:#1b1b1f;padding:24px 24px 40px;transform:rotate(3deg);font-variant-numeric:tabular-nums;clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}
+.paper b{display:block;text-align:center;font-size:20px}.paper small{display:block;text-align:center;font-size:14px;color:#5b5b63;padding-bottom:14px;border-bottom:2px dashed #bdbdc4;margin-bottom:12px}
+.paper dl{margin:0;display:grid;gap:8px}.paper dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;border-radius:7px;background:#FFE0CC;font-size:17px}
+.paper dd{margin:0;font-weight:700}.paper .sum{font-size:21px;background:#FFC39C}
+.bars{height:46px;margin-top:20px;background:repeating-linear-gradient(90deg,#1b1b1f 0 2px,transparent 2px 5px,#1b1b1f 5px 9px,transparent 9px 11px,#1b1b1f 11px 12px,transparent 12px 16px)}
+.slip i{position:absolute;width:46px;height:46px;border:solid #0A0A0C;border-width:6px 0 0 6px;border-radius:12px 0 0 0}
+.slip i:nth-of-type(1){left:-26px;top:0}.slip i:nth-of-type(2){right:-26px;top:0;transform:rotate(90deg)}.slip i:nth-of-type(3){right:-26px;bottom:-18px;transform:rotate(180deg)}.slip i:nth-of-type(4){left:-26px;bottom:-18px;transform:rotate(270deg)}
+.road{position:absolute;left:0;right:0;bottom:0;height:64px;background:#1D1D22}
+.road::before{content:"";position:absolute;left:0;right:0;top:31px;height:4px;background:repeating-linear-gradient(90deg,#FFFDF8 0 46px,transparent 46px 86px)}
+.road svg{position:absolute;bottom:38px;left:var(--g);width:clamp(150px,17vw,220px)}
+
+footer{background:#0C1233;color:#F4EFE0}
+.night{background:linear-gradient(#22305A,#33438A)}.night .scene{height:clamp(220px,28vw,380px)}
+.end{padding:clamp(40px,5vw,72px) var(--g) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,7vw,112px)}
+.end p{font-size:clamp(19px,1.700vw,23px);line-height:1.4;max-width:24em;margin-top:18px}
+.end ul{list-style:none;margin:0;padding:0}.end li{border-top:1px solid #3A4684}.end li:last-child{border-bottom:1px solid #3A4684}
+.end li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:14px 0;text-decoration:none;font-size:clamp(18px,1.600vw,21px)}
+.end li a:hover b{text-decoration:underline}.end li span{color:#BAC3EA}.end li b{font-weight:600;overflow-wrap:anywhere}
+.end small{font-size:15px;color:#BAC3EA;grid-column:1/-1;margin-top:clamp(20px,4vw,56px)}
+
+@media(max-width:760px){.app,.end,.work,.me{grid-template-columns:minmax(0,1fr)}.me{gap:0}.me>div{padding-bottom:32px}.me svg{width:min(100%,350px)}.work{padding-bottom:276px}.wide{display:none!important}.app:nth-of-type(even)>div:first-child{order:0}.hero{min-height:0;height:470px}.hero .scene{height:36%}.cloud,.low{display:none}.pic{max-width:440px}.slip{width:min(82%,340px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>
+(function(){var p=new URLSearchParams(location.search).get("lang"),n=(navigator.language||"").toLowerCase(),l=p==="tr"||p==="en"?p:n.indexOf("tr")===0?"tr":"en",e=document.documentElement;e.setAttribute("data-lang",l);e.setAttribute("lang",l)})();
+</script>
 </head>
 <body>
-<main>
-<h1>Mert Gürcan</h1>
-<p class="muted">Independent iOS developer · Ankara, Türkiye</p>
-<ul>
-  <li><a href="seepwise/">Seepwise</a> — logic puzzle game</li>
-  <li><a href="https://apps.apple.com/app/id1614014342">Paper, Pen, Sudoku!</a></li>
-</ul>
+<header class="hero" id="top" data-phase="day">
+  <svg id="sky" aria-hidden="true"></svg>
+  <div id="sun" aria-hidden="true"><div id="moon"></div></div>
+  <svg class="cloud" style="right:6%;top:36%" viewBox="0 0 200 70" aria-hidden="true"><path d="M18 66a18 18 0 0 1 2-36 34 34 0 0 1 62-12 26 26 0 0 1 42 12 22 22 0 0 1 36 10 14 14 0 0 1 22 26z"/></svg>
+  <svg class="cloud far" style="right:36%;top:14%;width:clamp(80px,9vw,140px)" viewBox="0 0 200 70" aria-hidden="true"><path d="M18 66a18 18 0 0 1 2-36 34 34 0 0 1 62-12 26 26 0 0 1 42 12 22 22 0 0 1 36 10 14 14 0 0 1 22 26z"/></svg>
+  <div id="city"></div>
+  <nav>
+    <a href="#apps"><span lang="tr">Uygulamalar</span><span lang="en">Apps</span></a>
+    <a class="wide" href="#how"><span lang="tr">Nasıl çalışıyorum</span><span lang="en">How I work</span></a>
+    <a class="wide" href="#work"><span lang="tr">Çalıştığım yerler</span><span lang="en">Where I’ve worked</span></a>
+    <a href="#contact"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
+    <span class="lang"><a href="?lang=tr" data-set="tr" aria-label="Türkçe">TR</a><a href="?lang=en" data-set="en" aria-label="English">EN</a></span>
+  </nav>
+  <h1>Mert<br>Gürcan</h1>
+  <p><span lang="tr">iOS geliştiricisiyim. 2019’dan beri günün farklı anları için küçük uygulamalar geliştiriyorum.</span><span lang="en">I’m an iOS developer. Since 2019 I’ve been building small apps for different moments of the day.</span></p>
+</header>
+
+<main id="apps">
+<section class="app" id="tazehava">
+  <div>
+    <p class="when"><span lang="tr">Sabah, evden çıkmadan</span><span lang="en">Morning, before you leave</span></p>
+    <h2>TazeHava</h2>
+    <p><span lang="tr">Hava durumu, her zaman taze. Bulunduğun yerin ve eklediğin şehirlerin havasını gösterir. Premium ile hava kalitesini, polen ve alerjen bilgilerini de görürsün. Konumunu yalnızca hava durumu için kullanır.</span><span lang="en">Weather, always fresh. It shows the weather where you are and in the cities you add. Premium adds air quality, pollen and allergen information. Your location is used only to get the forecast.</span></p>
+    <div class="go"><a class="btn" lang="tr" href="https://apps.apple.com/tr/app/tazehava-hava-durumu-tahmini/id1455793501?l=tr">App Store’da aç</a><a class="btn" lang="en" href="https://apps.apple.com/app/id1455793501">Open in the App Store</a><a href="https://mertgurcan.github.io/tazehava-support/"><span lang="tr">Destek</span><span lang="en">Support</span></a></div>
+  </div>
+  <div class="pic" id="window" aria-hidden="true"></div>
+</section>
+
+<section class="app" id="depolog">
+  <div>
+    <p class="when"><span lang="tr">Yolda, depoyu doldururken</span><span lang="en">On the road, filling up</span></p>
+    <h2>Depolog</h2>
+    <p><span lang="tr">Yakıt fişini kameraya göster. Tarihi, litreyi, birim fiyatı ve toplamı Depolog okur, sen kontrol edersin. Ortalama tüketimini, aylık ve yıllık giderini, kilometre başına maliyetini grafiklerle görürsün. Kayıtların telefonunda durur, iCloud açıksa kendi iCloud hesabına yedeklenir. Hesap ve reklam yok. Zam ve indirimleri önceden haber veren uyarı isteğe bağlı bir abonelik.</span><span lang="en">Point the camera at a fuel receipt. Depolog reads the date, litres, unit price and total, and you check them. Charts show your average consumption, monthly and yearly spending, and cost per kilometre. Your records stay on your phone and back up to your own iCloud if it’s on. No account, no ads. Alerts before fuel prices go up or down are an optional subscription.</span></p>
+    <div class="go"><a class="btn" href="https://apps.apple.com/tr/app/depolog-yak%C4%B1t-gider-takibi/id6760208052?l=tr"><span lang="tr">App Store’da aç</span><span lang="en">Open in the App Store</span></a><a href="https://mertgurcan.github.io/Depolog-web/support/"><span lang="tr">Destek</span><span lang="en">Support</span></a><a href="https://mertgurcan.github.io/Depolog-web/privacy-policy/"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></div>
+  </div>
+  <div class="pic"><div class="slip"><i></i><i></i><i></i><i></i>
+    <div class="paper"><b><span lang="tr">Akaryakıt fişi</span><span lang="en">Fuel receipt</span></b><small><span lang="tr">Örnek</span><span lang="en">Sample</span></small>
+      <dl><div><dt><span lang="tr">Tarih</span><span lang="en">Date</span></dt><dd>12.12.2026</dd></div><div><dt><span lang="tr">Litre</span><span lang="en">Litres</span></dt><dd><span lang="tr">42,18</span><span lang="en">42.18</span></dd></div><div><dt><span lang="tr">Birim fiyat</span><span lang="en">Unit price</span></dt><dd><span lang="tr">54,20 TL</span><span lang="en">TRY 54.20</span></dd></div><div class="sum"><dt><span lang="tr">Toplam</span><span lang="en">Total</span></dt><dd><span lang="tr">2.286,16 TL</span><span lang="en">TRY 2,286.16</span></dd></div></dl>
+      <div class="bars"></div></div></div></div>
+  <div class="road" aria-hidden="true"><svg viewBox="0 0 220 84"><path fill="#0A0A0C" opacity=".35" d="M14 74h196l-8 8H22z"/><path fill="#F4EFE0" d="M8 62c-3-14 2-23 16-26l28-5 26-22q5-4 12-4h52q8 0 13 5l24 24 22 5q13 3 12 17l-1 10q-1 4-6 4H14q-5 0-6-8z"/><path fill="#CFC7B2" d="M8 58h205l-1 8q-1 4-6 4H14q-5 0-6-12z"/><path fill="#33506B" d="M62 32l22-19q3-2 7-2h20v21zM118 11h24q5 0 8 3l18 18h-50z"/><path fill="#5F84A3" d="M62 32l22-19q3-2 7-2h5L74 32z"/><path fill="#FFD84D" d="M203 42q8 2 9 9h-11z"/><path fill="#C8352B" d="M8 48q1-6 6-8l3 10z"/><path stroke="#A89F88" stroke-width="2" d="M114 32v34" /><path fill="#8A826E" d="M122 40h12v3h-12z"/><g fill="#0A0A0C"><circle cx="52" cy="66" r="16"/><circle cx="170" cy="66" r="16"/></g><g fill="#B9BEC8"><circle cx="52" cy="66" r="7"/><circle cx="170" cy="66" r="7"/></g></svg></div>
+</section>
+
+<section class="app" id="sudoku">
+  <div>
+    <p class="when"><span lang="tr">Öğleden sonra, kahvenin yanında</span><span lang="en">Afternoon, next to a coffee</span></p>
+    <h2>Paper, Pen, Sudoku!</h2>
+    <p><span lang="tr">Kâğıt kalemle çözer gibi sudoku, ekranda kalabalık yok. Üç zorluk seviyesi var. Emin olmadığın sayıyı kurşun kalemle yazarsın, yanlış hamleyi geri alırsın, takılınca ipucu istersin.</span><span lang="en">Sudoku that feels like pen and paper, with no clutter on screen. There are three difficulty levels. Pencil in the numbers you’re not sure of, undo a wrong move, and ask for a hint when you’re stuck.</span></p>
+    <div class="go"><a class="btn" href="https://apps.apple.com/app/id1614014342"><span lang="tr">App Store’da aç</span><span lang="en">Open in the App Store</span></a><a href="https://paperpensudoku.store/support/"><span lang="tr">Destek</span><span lang="en">Support</span></a></div>
+  </div>
+  <div class="pic" id="sheet" aria-hidden="true"></div>
+</section>
+
+<section class="app" id="seepwise">
+  <div>
+    <p class="when"><span lang="tr">Gece, yatmadan önce</span><span lang="en">Night, before bed</span></p>
+    <h2>Seepwise</h2>
+    <p><span lang="tr">Damlalarını bırak, Yay’a bas, mürekkebin kâğıda yayılışını izle. Her gün yeni bir bulmaca ve her biri tek çözümlü 310 bölüm.</span><span lang="en">Place your drops, press Spread and watch the ink seep across the paper. A fresh puzzle every day and 310 levels, each with exactly one solution.</span></p>
+    <div class="go"><!-- Yayınlanınca: <a class="btn" href="https://apps.apple.com/app/id6844718102"> --><strong class="soon"><span lang="tr">Yakında</span><span lang="en">Coming soon</span></strong><a href="seepwise/support/"><span lang="tr">Destek</span><span lang="en">Support</span></a><a href="seepwise/privacy/"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></div>
+  </div>
+  <div class="pic" id="ink" aria-hidden="true"></div>
+</section>
+
+<section class="me" id="me">
+  <div>
+    <h2><span lang="tr">Biraz da ben</span><span lang="en">A bit about me</span></h2>
+    <p><span lang="tr">Yaptığım uygulama ya bir işini kolaylaştırsın ya da seni eğlendirsin isterim. Depolog’a önce benim ihtiyacım vardı. Sudokuyu da kendim oynamak için yapmıştım, sonra App Store’a koydum.</span><span lang="en">I want an app to either make something easier for you or be fun. I needed Depolog myself before anyone else did. I made the sudoku app to play it myself, then put it on the App Store.</span></p>
+    <p><span lang="tr">Bilgisayar başında değilsem ya kahve demliyorumdur ya da spordayımdır. Bir de saat merakım var, kendi çapımda bir koleksiyonum da oldu.</span><span lang="en">If I’m not at the computer, I’m either brewing coffee or working out. I’m also into watches and have built up a modest collection.</span></p>
+  </div>
+  <svg viewBox="30 0 466 206" aria-hidden="true">
+    <path fill="#F4F8F2" opacity=".75" d="M62 112h76l22 82q2 12-10 12H50q-12 0-10-12z"/><path fill="#6B3A1E" d="M51 154h98l11 40q2 12-10 12H50q-12 0-10-12z"/><path fill="#8A4F2B" d="M51 154h98l2 8H49z"/><path fill="#fff" opacity=".5" d="M70 120h9l-20 74h-8z"/>
+    <path fill="none" stroke="#16301F" stroke-width="9" stroke-linecap="round" d="M150 128q40-2 40 28t-28 32"/>
+    <path fill="#A8602F" d="M60 104h80v12H60z"/><path fill="#fff" d="M42 48h116l-38 52H80z"/><path fill="#DCE6E0" d="M120 48h38l-38 52h-14z"/><path fill="#5B3018" d="M54 48h92l-8 11H62z"/><path fill="#E7DCC6" d="M46 40h108l6 8H40z"/>
+    <path fill="#6B3A1E" d="M100 118q8 12 0 17-8-5 0-17z"/>
+    <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M84 26q-8-9 0-18M112 26q-8-9 0-18"/>
+    <path fill="#7E8A93" d="M252 162h82v14h-82z"/><path fill="#5E6A73" d="M252 170h82v6h-82z"/>
+    <path fill="#D8432F" d="M224 132q0-6 6-6h16q6 0 6 6v74h-28zM334 132q0-6 6-6h16q6 0 6 6v74h-28z"/><path fill="#A8301F" d="M242 126h4q6 0 6 6v74h-10zM352 126h4q6 0 6 6v74h-10z"/>
+    <path fill="#22305A" d="M210 146q0-5 5-5h9v56h-9q-5 0-5-5zM362 141h9q5 0 5 5v46q0 5-5 5h-9z"/>
+    <path fill="#8A4F2B" d="M424 34q0-8 8-8h16q8 0 8 8l4 50h-40zM420 140h40l-4 66h-32z"/><path fill="#6B3A1E" d="M446 26h2q8 0 8 8l4 50h-10zM450 140h10l-4 66h-9z"/><path fill="#5B3018" d="M437 172h6v5h-6zM437 184h6v5h-6zM437 196h6v5h-6z"/>
+    <path fill="#A9B4BC" d="M480 106h8q3 0 3 3v6q0 3-3 3h-8z"/><circle cx="440" cy="112" r="42" fill="#C9D2D8"/><circle cx="440" cy="112" r="35" fill="#22305A"/><path stroke="#F5F0E6" stroke-width="3" stroke-linecap="round" d="M440.0 88.0L440.0 81.0M453.5 88.6L455.5 85.2M463.4 98.5L466.8 96.5M464.0 112.0L471.0 112.0M463.4 125.5L466.8 127.5M453.5 135.4L455.5 138.8M440.0 136.0L440.0 143.0M426.5 135.4L424.5 138.8M416.6 125.5L413.2 127.5M416.0 112.0L409.0 112.0M416.6 98.5L413.2 96.5M426.5 88.6L424.5 85.2"/>
+    <path stroke="#F5F0E6" stroke-width="5" stroke-linecap="round" d="M440 112L426.1 102.2"/><path stroke="#F5F0E6" stroke-width="3.500" stroke-linecap="round" d="M440 112L461.7 99.5"/><circle cx="440" cy="112" r="4" fill="#FF7A2F"/>
+  </svg>
+</section>
+
+<section class="work" id="work">
+  <div>
+    <h2><span lang="tr">Çalıştığım yerler</span><span lang="en">Where I’ve worked</span></h2>
+    <p><span lang="tr">Hepsinde görevim aynı: iOS geliştirici.</span><span lang="en">Same role at each one: iOS developer.</span></p>
+    <ul class="jobs">
+      <li><b>e-Nabız<small><span lang="tr">Sağlık Bakanlığı</span><span lang="en">Turkish Ministry of Health</span></small></b><time><span lang="tr">Ekim 2026’dan beri</span><span lang="en">Since October 2026</span></time></li>
+      <li><b>Nesine</b><time><span lang="tr">Nisan 2024 – Aralık 2025</span><span lang="en">April 2024 – December 2025</span></time></li>
+      <li><b>Akakçe</b><time><span lang="tr">Ocak 2021 – Nisan 2024</span><span lang="en">January 2021 – April 2024</span></time></li>
+      <li><b>Frame Bilgisayar<small>Serenas Group</small></b><time><span lang="tr">Ekim 2019 – Ocak 2021</span><span lang="en">October 2019 – January 2021</span></time></li>
+    </ul>
+  </div>
+  <div>
+    <h2 id="how"><span lang="tr">Nasıl çalışıyorum</span><span lang="en">How I work</span></h2>
+    <p><span lang="tr">Swift ile native iOS geliştiriyorum. Nelere dikkat ettiğimi uygulamalarımda görebilirsin.</span><span lang="en">I build native iOS apps in Swift. You can see what I care about in the apps themselves.</span></p>
+    <ul class="ways">
+      <li><b><span lang="tr">Yapay zekâyla çalışırım, kararı ben veririm</span><span lang="en">I work with AI, and I make the decisions</span></b><span lang="tr">Kod yazarken hız kazandırır. Neyin yapılacağına ve yayına hazır olup olmadığına ben karar veririm. Anlamadığım kodu yayınlamam, her güncellemeyi önce kendi telefonumda denerim.</span><span lang="en">It makes writing code faster. What gets built, and whether it’s ready to ship, is up to me. I don’t ship code I don’t understand, and I try every update on my own phone first.</span></li>
+      <li><b><span lang="tr">Telefonda çözülen iş telefonda kalır</span><span lang="en">What the phone can do stays on the phone</span></b><span lang="tr">Depolog fişi internete göndermeden, telefonun içinde okur.</span><span lang="en">Depolog reads receipts on the phone itself, without sending them anywhere.</span></li>
+      <li><b><span lang="tr">Az şey isterim</span><span lang="en">I ask for very little</span></b><span lang="tr">İzinleri baştan değil, gerektiğinde isterim. Depolog hesap açtırmaz, TazeHava konumunu yalnızca hava durumu için kullanır.</span><span lang="en">I ask for permissions when they’re needed, not up front. Depolog needs no account, and TazeHava uses your location only for the forecast.</span></li>
+      <li><b><span lang="tr">Yazılanları okurum</span><span lang="en">I read what people write</span></b><span lang="tr">Bir kullanıcı Depolog’a bakım hatırlatıcısı istedi, üç hafta sonra uygulamadaydı.</span><span lang="en">Someone asked for a maintenance reminder in Depolog. Three weeks later it was in the app.</span></li>
+      <li><b><span lang="tr">Yayınlayıp bırakmam</span><span lang="en">I don’t ship and forget</span></b><span lang="tr">TazeHava 2019’dan beri App Store’da, bugün beş dilde. Depolog 2026’da 16 güncelleme aldı.</span><span lang="en">TazeHava has been on the App Store since 2019 and now speaks five languages. Depolog had 16 updates in 2026.</span></li>
+    </ul>
+  </div>
+  <div class="plank" aria-hidden="true"></div>
+  <div class="desk">
+    <ul class="notes">
+      <li><span lang="tr">1. Fikir</span><span lang="en">1. Idea</span><b><span lang="tr">Ben karar veririm</span><span lang="en">I decide what to build</span></b></li>
+      <li><span lang="tr">2. Kod</span><span lang="en">2. Code</span><b><span lang="tr">Yapay zekâyla yazarım</span><span lang="en">I write it with AI</span></b></li>
+      <li><span lang="tr">3. Yayın</span><span lang="en">3. Release</span><b><span lang="tr">Son onayı ben veririm</span><span lang="en">I give the final OK</span></b></li>
+    </ul>
+    <svg viewBox="0 0 370 130" aria-hidden="true">
+    <path fill="#22305A" d="M96 30h148q8 0 8 8v80H88V38q0-8 8-8z"/><path fill="#5F9FD0" d="M97 39h146v71H97z"/><path fill="#74BDEB" d="M97 39h92l-46 71H97z"/>
+    <g><path fill="#fff" d="M108 50h40v6h-40zM108 64h62v6h-62zM118 78h38v6h-38zM118 92h56v6h-56z"/><path fill="#FFD84D" d="M154 50h30v6h-30zM176 64h20v6h-20z"/><path fill="#FF7A2F" d="M162 78h26v6h-26z"/></g>
+    <path fill="#D9DEE6" d="M72 118h196l-8 10H80z"/><path fill="#AAB2C0" d="M76 123h188l-4 5H80z"/>
+    <path fill="#D8432F" d="M292 84h40v36q0 8-8 8h-24q-8 0-8-8z"/><path fill="#A8301F" d="M320 84h12v36q0 8-8 8h-8q4-2 4-8z"/><path fill="none" stroke="#D8432F" stroke-width="7" d="M332 94q18-2 16 12t-17 11"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9" d="M304 72q-7-8 0-16t0-16M320 72q-7-8 0-16t0-16"/>
+    <path fill="#C9663F" d="M20 94h40l-6 34H26z"/><path fill="#A44E2D" d="M46 94h14l-6 34H42z"/><path fill="#DB7B52" d="M16 88h48v9H16z"/><path fill="#4F9150" d="M40 88C18 78 8 56 12 40c16 6 28 24 28 48z"/><path fill="#5E9650" d="M40 88c22-10 32-32 28-48-16 6-28 24-28 48z"/><path fill="#74B36C" d="M40 88c-10-18-10-46 0-62 10 16 10 44 0 62z"/></svg></div>
+</section>
 </main>
+
+<footer id="contact">
+  <div class="night" data-phase="night" id="city2"></div>
+  <div class="end">
+    <div><h2><span lang="tr">Bana yaz</span><span lang="en">Write to me</span></h2>
+      <p><span lang="tr">İş teklifi, proje fikri, uygulamalarla ilgili bir soru ya da sadece bir merhaba. Konu ne olursa olsun yaz, doğrudan bana ulaşır.</span><span lang="en">A job offer, a project idea, a question about one of the apps or just hello. Whatever it’s about, it comes straight to me.</span></p></div>
+    <ul>
+      <li><a href="mailto:mertgurcan@alumni.bilkent.edu.tr"><span lang="tr">E-posta</span><span lang="en">Email</span><b>mertgurcan@alumni.bilkent.edu.tr</b></a></li>
+      <li><a href="https://linkedin.com/in/mert-gürcan"><span>LinkedIn</span><b>mert-gürcan</b></a></li>
+      <li><a href="https://github.com/mertgurcan"><span>GitHub</span><b>mertgurcan</b></a></li>
+      <li><a href="https://apps.apple.com/developer/id1455793500"><span>App Store</span><b><span lang="tr" style="color:inherit">Bütün uygulamalarım</span><span lang="en" style="color:inherit">All my apps</span></b></a></li>
+    </ul>
+    <small>© 2026 Mert Gürcan</small>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`,P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+
+/* --- Tepedeki mahalle ve apartmanlar --- */
+function city(lit){
+  const ridge=(y,a,b,f)=>{let d='M-1000 520';for(let x=-1000;x<=2500;x+=50)d+=`L${x} ${(y-a*Math.sin(x/b)-a*.55*Math.sin(x/b*2.3+1.7)-hash(x,y)*7).toFixed(0)}`;return P(d+'V520z',f)};
+  let o=ridge(215,46,210,'var(--m1)')+ridge(278,30,150,'var(--m2)')+'<g transform="translate(150)">';
+  // tepe
+  o+=P('M250 520C330 380 420 250 520 214Q590 192 668 214C760 252 850 400 930 520z','var(--h1)')+P('M668 214C760 252 850 400 930 520H700C740 420 720 290 668 214z','var(--h2)');
+  // yamaçtaki evler
+  const home=(x,y,w,i)=>{const h=w*.62,c=i%3?'var(--b1)':'var(--b2)';return R(x,y,w,h,c)+R(x+w*.7,y,w*.3,h,'var(--b2)')+P(`M${x-4} ${y+1}L${x+w*.3} ${y-w*.28}H${x+w*.75}L${x+w+4} ${y+1}z`,'var(--r1)')+P(`M${x+w*.7} ${y+1}L${x+w*.75} ${y-w*.28}L${x+w+4} ${y+1}z`,'var(--r2)')+R(x+w*.16,y+h*.3,w*.16,h*.36,'var(--win)')+R(x+w*.44,y+h*.3,w*.16,h*.36,'var(--win)')};
+  [[508,252],[566,234],[640,240],[476,290],[540,276],[606,272],[672,284],[470,322],[532,314],[598,310],[662,322],[430,356],[496,350],[562,342],[630,344],[700,352],[404,392],[470,388],[540,382],[612,380],[684,390],[752,396]].forEach(([x,y],i)=>o+=home(x,y,40+hash(i,4)*10,i));
+  // tepedeki ağaç
+  o+=R(610,150,9,66,'var(--w2)')+'<circle cx="614" cy="132" r="44" fill="var(--g1)"/><circle cx="582" cy="156" r="27" fill="var(--g1)"/><circle cx="646" cy="154" r="29" fill="var(--g1)"/>'+P('M628 91A44 44 0 0 1 655 148 29 29 0 0 1 650 183 29 29 0 0 1 622 174Q650 140 628 91z','var(--h2)','opacity=".35"');
+  // yüksek bina
+  o+='</g>'+R(1118,190,96,330,'var(--b2)')+R(1184,190,30,330,'var(--h2)','opacity=".3"')+R(1112,182,108,10,'var(--w2)')+R(1136,152,48,30,'var(--b1)')+R(1168,152,16,30,'var(--w2)')+R(1158,96,4,56,'var(--w2)');
+  for(let q=0;q<11;q++)for(let k=0;k<4;k++)o+=R(1128+k*21,206+q*26,12,15,'var(--win)',lit&&hash(q,k+30)<.45?'opacity=".12"':'');
+  // apartmanlar
+  let x=-990,i=0;while(x<2400){const w=74+hash(i,1)*46,dip=x>550&&x<940?66:0,h=84+hash(i,2)*88-dip,y=520-h,c=['var(--b1)','var(--b2)','var(--b3)'][i%3];
+    o+=R(x,y,w,h,c)+R(x+w*.84,y,w*.16,h,'var(--h2)','opacity=".28"');
+    if(i%2)o+=P(`M${x-5} ${y+1}L${x+16} ${y-20}H${x+w-16}L${x+w+5} ${y+1}z`,'var(--r1)')+P(`M${x+w-34} ${y+1}L${x+w-16} ${y-20}L${x+w+5} ${y+1}z`,'var(--r2)');
+    else o+=R(x-3,y-6,w+6,8,'var(--w2)')+P(`M${x+14} ${y-6}l10-12h22l-6 12z`,'var(--h2)')+R(x+22,y-24,28,8,'var(--b1)','rx="4"');
+    const n=Math.floor((w-18)/19);for(let r=0;r*25+16<h;r++)for(let k=0;k<n;k++){const on=hash(i*9+k,r*7)>.42;o+=R(x+10+k*19,y+12+r*25,10,13,'var(--win)',lit?`opacity="${on?1:.12}"`:`class="w${on?1:0}"`)}
+    x+=w+3;i++}
+  // ağaçlar
+  for(let k=0;k<61;k++){const tx=-990+k*56+hash(k,8)*26,s=16+hash(k,9)*13;o+=P(`M${tx} 524c-${s}-6-${s}-${s*2.2} 0-${s*3.1}c${s} ${s*.9} ${s} ${s*2.5} 0 ${s*3.1}z`,'var(--g1)')}
+  return `<svg class="scene" viewBox="-950 0 2900 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+}
+$('#city').innerHTML=city(false);$('#city2').innerHTML=city(true);
+const narrow=matchMedia('(max-width:760px)'),aim=()=>document.querySelectorAll('.scene').forEach(s=>s.setAttribute('viewBox',(narrow.matches?-510:-950)+' 0 2900 520'));aim();narrow.addEventListener('change',()=>{aim();sky()});
+$('#sky').innerHTML=Array.from({length:120},(_,i)=>[hash(i,1)*100,12+hash(i,2)*80,.8+hash(i,3)*1.3]).filter(([x,y])=>x>76||y>76).map(([x,y,q])=>`<circle class="star${x<76?' low':''}" cx="${x.toFixed(1)}%" cy="${y.toFixed(1)}%" r="${q.toFixed(1)}"/>`).join('');
+
+/* --- Ziyaretçinin saati ve güneşin yeri --- */
+const hero=$('.hero'),sun=$('#sun');
+const here=()=>{const d=new Date();return{month:d.getMonth()+1,day:d.getDate(),hour:d.getHours(),minute:d.getMinutes()}};
+function sky(){
+  const d=here(),min=d.hour*60+d.minute,N=(d.month-1)*30.44+d.day,rad=Math.PI/180,dec=-23.44*Math.cos(2*Math.PI*(N+10)/365)*rad,half=Math.acos(-Math.tan(40*rad)*Math.tan(dec))/rad/15,noon=12.75,up=noon-half,down=noon+half,h=min/60;
+  const ph=h<up-.7||h>down+.7?'night':h<up+1?'dawn':h>down-1?'dusk':'day';
+  hero.dataset.phase=ph;
+  if(ph==='night'){const t=((h-down+24)%24)/(24-2*half);sun.style.left=(narrow.matches?76:66)+t*12+'%';sun.style.top=(narrow.matches?28:22)-Math.sin(Math.PI*t)*6+'%'}
+  else{const t=(h-up)/(2*half),y=Math.sin(Math.PI*Math.max(-.08,Math.min(1.08,t)));sun.style.left=(narrow.matches?66+t*26:52+t*38)+'%';sun.style.top=64-y*(y<0?40:47)+'%'}
+}
+sky();setInterval(sky,60000);
+
+/* --- TazeHava: açık pencere --- */
+$('#window').innerHTML=`<svg viewBox="0 0 520 470"><defs><clipPath id="wc"><path d="M120 40h280v330H120z"/></clipPath><linearGradient id="wg" x2="0" y2="1"><stop stop-color="#3F8FD6"/><stop offset="1" stop-color="#BFE5F6"/></linearGradient></defs>
+${P('M128 52h300v340H128z','#5FA6CC')}${P('M104 24h312v362H104z','#fff')}<g clip-path="url(#wc)">${R(120,40,280,330,'url(#wg)')}<circle cx="292" cy="150" r="84" fill="#FFE9A0" opacity=".45"/><circle cx="292" cy="150" r="60" fill="#FFD23F"/>${P('M176 262a30 30 0 0 1 4-60 54 54 0 0 1 100-16 42 42 0 0 1 66 22 32 32 0 0 1 14 54z','#fff')}${P('M176 262a30 30 0 0 1-26-24q90 14 218-10a32 32 0 0 1-8 34z','#D5E8F2')}${P('M120 330Q190 288 270 318T400 300V370H120z','#7FB36A')}${P('M120 348Q220 318 400 346V370H120z','#5E9650')}</g>
+${P('M104 24L34 62V402L104 386z','#F2F6F8')}${P('M94 48L44 74V204L94 194z','#A8D9F0')}${P('M94 210L44 220V384L94 370z','#A8D9F0')}${P('M94 48L74 58 44 150V110zM94 250L44 330V300z','#CFEBF8')}
+${P('M416 24L486 62V402L416 386z','#DCE6EB')}${P('M426 48L476 74V204L426 194z','#8FC8E4')}${P('M426 210L476 220V384L426 370z','#8FC8E4')}
+${P('M112 30C150 120 118 190 176 262 206 300 176 344 140 372 122 330 112 250 112 30z','#fff','opacity=".94"')}${P('M126 60C146 150 128 220 160 290 172 318 160 346 146 362 150 300 124 220 126 60z','#DFE9EE')}
+${P('M76 384h368v24H76z','#fff')}${P('M76 408h368l-12 14H88z','#CBD9E0')}
+<g><path d="M352 336q-6-40-30-52M362 336q0-52 8-72M372 336q10-34 34-46" fill="none" stroke="#3F7A3E" stroke-width="5" stroke-linecap="round"/>${[[322,318],[344,304],[386,308],[404,322],[364,322]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="14" fill="#4F9150"/><ellipse cx="${x-4}" cy="${y-4}" rx="12" ry="7" fill="#74B36C"/>`).join('')}${[[320,276],[370,256],[408,284]].map(([x,y])=>[[0,-9],[10,-2],[-10,-2],[6,8],[-6,8]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="8.500" fill="${b<0?'#F0503C':'#D13424'}"/>`).join('')).join('')}${P('M328 334h72l-9 52h-54z','#C9663F')}${P('M376 334h24l-9 52h-20z','#A44E2D')}${P('M322 326h84v14h-84z','#DB7B52')}</g></svg>`;
+
+/* --- Sudoku kâğıdı ve kalem --- */
+{const sol=[...'534678912672195348198342567859761423426853791713924856961537284287419635345286179'],given=new Set([0,1,4,9,12,13,14,19,20,25,27,31,35,36,39,41,44,45,49,53,55,60,61,66,67,68,71,76,79,80]),pencil=new Set([2,3,5,10,11,15,18,21,28,29,32,37,38,40,46,47,54,56]),s=44,X=36,Y=34;let o='';
+for(let i=0;i<=9;i++)o+=`<path d="M${X+i*s} ${Y}v${9*s}M${X} ${Y+i*s}h${9*s}" stroke="${i%3?'#A9ACB4':'#1A1A1A'}" stroke-width="${i%3?1:3}" stroke-linecap="square"/>`;
+sol.forEach((n,i)=>{const x=X+(i%9+.5)*s,y=Y+((i/9|0)+.5)*s;if(given.has(i))o+=`<text x="${x}" y="${y+9}" font-size="26" font-weight="600" fill="#1A1A1A">${n}</text>`;else if(pencil.has(i))o+=`<text x="${x+hash(i,1)*4-2}" y="${y+12}" font-size="34" font-family="Pencil,cursive" fill="#5A5E68" transform="rotate(${hash(i,2)*10-5} ${x} ${y})">${n}</text>`});
+$('#sheet').innerHTML=`<svg viewBox="0 0 560 500"><g transform="rotate(-4 260 250)">${P('M16 20H462V454H16z','#DAD6C8')}${P('M4 6H450V440H4z','#fff','stroke="#E5E2D8"')}<g transform="translate(-9 -11)" text-anchor="middle" font-family="Familjen,Arial,sans-serif">${o}</g></g>
+<g transform="translate(250 322) rotate(33)">${P('M-50 26L10 42H250L268 26 250 12H10z','#1A1A1A','opacity=".14"')}${P('M0-17h210v11H0z','#FFD35A')}${P('M0-6h210V7H0z','#F4B62B')}${P('M0 7h210v10H0z','#CC8E12')}${P('M206-18h26v36h-26z','#C5CAD2')}${P('M206 7h26v11h-26z','#979DA8')}${P('M213-18h3v36h-3zM222-18h3v36h-3z','#8E949F')}${P('M232-17h20q12 0 12 17t-12 17h-20z','#F08C8C')}${P('M232 7h31q-3 10-11 10h-20z','#CF6565')}<g transform="scale(-1 1)">${P('M0-17L58-3V3L0 17q-11-5 0-10-11-7 0-14-11-5 0-10z','#EBCB9B')}${P('M0 7L58 1V3L0 17q-11-5 0-10z','#D3AC74')}${P('M41-7.100L60-2q5 2 0 4L41 7.100q4-7 0-14.200z','#33353C')}</g></g></svg>`}
+
+/* --- Seepwise: yayılan mürekkep --- */
+{const N=9,s=46;let o='';const at=(x,y)=>Math.min(Math.abs(x-3)+Math.abs(y-3),Math.abs(x-6)+Math.abs(y-6));
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=at(x,y);if(k<4)o+=R(x*s,y*s,s,s,'#24357A',`opacity="${[1,.82,.58,.3][k]}"`)}
+for(let i=0;i<=N;i++)o+=`<path d="M${i*s} 0v${N*s}M0 ${i*s}h${N*s}" stroke="#C9C3B2" stroke-width="1.500"/>`;
+for(const[x,y]of[[3,3],[6,6]])o+=`<circle cx="${(x+.5)*s}" cy="${(y+.5)*s}" r="13" fill="#0F1A47"/><circle cx="${(x+.5)*s-4}" cy="${(y+.5)*s-4}" r="4" fill="#8FA0DC"/>`;
+for(const[x,y]of[[7,1],[1,7]])o+=R(x*s+5,y*s+5,s-10,s-10,'#CDBE94','rx="9"')+R(x*s+5,y*s+5,s-13,s-14,'#EFE5C9','rx="9"');
+$('#ink').innerHTML=`<svg viewBox="0 0 520 500"><g transform="rotate(4 260 250)">${P('M54 46H498V490H54z','#141E3F')}${P('M40 30H484V474H40z','#FBF8F1')}<g transform="translate(55 45)">${o}</g></g></svg>`}
+
+const mark=()=>document.querySelectorAll('[data-set]').forEach(a=>a.setAttribute('aria-current',a.dataset.set===root.dataset.lang));
+document.querySelectorAll('[data-set]').forEach(a=>a.onclick=e=>{e.preventDefault();const l=a.dataset.set;root.dataset.lang=l;root.lang=l;try{history.replaceState(null,'','?lang='+l+location.hash)}catch{}mark()});
+mark();
+}
+</script>
 </body>
 </html>

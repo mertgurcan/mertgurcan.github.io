@@ -18,7 +18,7 @@
 <!-- ============================ ENGLISH ============================ -->
 <article lang="en">
 <h1>Privacy Policy</h1>
-<p class="muted">Effective date: 9 December 2026</p>
+<p class="muted">Effective date: 2 January 2027</p>
 
 <p>Seepwise is an iPhone puzzle game made by Mert Gürcan, an independent developer based in Ankara, Türkiye. This policy explains what data the app uses, who handles it, and the choices you have. Questions: <a href="mailto:seepwise.support@proton.me">seepwise.support@proton.me</a>.</p>
 
@@ -26,15 +26,15 @@
 <strong>In short</strong>
 <ul>
   <li>There is no account. The app never asks for your name or email.</li>
-  <li>Your progress, streak and settings stay on your iPhone.</li>
-  <li>Ads are shown by Google AdMob. Usage statistics are collected by Google Analytics for Firebase.</li>
+  <li>Your progress, streak and settings are saved on your iPhone. Usage statistics show which levels were played, how many you have completed and your current streak.</li>
+  <li>Ads are shown by Google AdMob. Usage statistics are collected by Google Analytics for Firebase and PostHog.</li>
   <li>Personalized ads and tracking happen only if you allow them, and you can change that at any time.</li>
   <li>I do not sell your data.</li>
 </ul>
 </div>
 
 <h2>1. Data stored only on your device</h2>
-<p>Your level progress, perfect seals, daily streak and streak freezes, settings, reminder time and downloaded daily puzzles are saved on your iPhone. They are not sent to me. Deleting the app deletes this data. It may be included in your iPhone backups under Apple's terms.</p>
+<p>Your level progress, perfect seals, daily streak and streak freezes, settings, reminder time and downloaded daily puzzles are saved on your iPhone. The saved data itself is not uploaded, but the usage statistics in section 3 include which levels were played, how many you have completed in each category and your current streak. Deleting the app deletes this data. It may be included in your iPhone backups under Apple's terms.</p>
 
 <h2>2. Advertising — Google AdMob</h2>
 <p>Seepwise is free and supported by ads: short video ads you choose to watch (for example, for a hint), ads between levels, and a banner on the level list. These ads are provided by Google AdMob (Google LLC / Google Ireland Ltd.). To show ads, measure them and prevent fraud, Google may collect:</p>
@@ -46,9 +46,11 @@
 </ul>
 <p>Ads are personalized only if you allow tracking in the iOS prompt and, in the European Economic Area, the UK and Switzerland, give consent in Google's consent form. Otherwise you see non-personalized or limited ads. Learn more in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
-<h2>3. Analytics — Google Analytics for Firebase</h2>
-<p>To see which levels are too hard, whether the daily puzzle loads, how often ads appear and whether the app works well, the app sends usage events to Google Analytics for Firebase. Examples: a level is completed, a hint is used, an ad is watched, the daily puzzle is loaded, the introduction is finished, Remove Ads is purchased.</p>
-<p>Along with these events, Firebase collects an app instance ID (a random identifier for this installation), device model, iOS and app version, language, country and approximate location from your IP address, and session information. This data is not linked to your name or to any account. In the EEA, the UK and Switzerland, analytics storage follows the choices you make in the consent form. Analytics data is kept for no longer than 14 months. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+<h2>3. Analytics — Google Analytics for Firebase and PostHog</h2>
+<p>To see which levels are too hard, whether the daily puzzle loads, how often ads appear and whether the app works well, the app sends the same usage events to two services: Google Analytics for Firebase and PostHog (PostHog, Inc.). Examples: a level is completed, a hint is used, an ad is watched, the daily puzzle is loaded, the introduction is finished, Remove Ads is purchased. Each event also carries the number of levels you have completed in each category, your current streak, whether you own Remove Ads, and whether you allowed tracking.</p>
+<p>Along with these events, Firebase collects an app instance ID (a random identifier for this installation), device model, iOS and app version, language, country and approximate location from your IP address, and session information. Firebase data is kept for no longer than 14 months. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+<p>PostHog receives a random identifier for this installation, device model, screen size, iOS and app version, language, time zone, whether you are on Wi-Fi or cellular, session information, and when the app is installed, updated, opened or closed. It derives an approximate location (such as country, city and postal code area) from your IP address and then discards the IP address. PostHog creates no user profile, and your screen is not recorded. The data is stored on servers in the European Union (Frankfurt, Germany) for two years. See the <a href="https://posthog.com/privacy">PostHog Privacy Policy</a>.</p>
+<p>None of this data is linked to your name or to any account. In the EEA, the UK and Switzerland, both services follow the choices you make in the consent form: PostHog does not start until you give consent, and it stops if you withdraw it.</p>
 
 <h2>4. Purchases</h2>
 <p>The Remove Ads purchase is handled entirely by Apple. I never see your payment details or Apple ID. Apple only tells the app whether you own the purchase. An analytics event records that a purchase happened, without any payment information. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
@@ -80,7 +82,7 @@
 <p>Seepwise is a general-audience game and is not directed at children under 13. I do not knowingly collect personal information from children. If you believe a child has sent me personal information, contact me and I will delete it.</p>
 
 <h2>12. International transfers</h2>
-<p>Google and GitHub may process data in the United States and other countries. They use safeguards such as the EU Standard Contractual Clauses.</p>
+<p>Google and GitHub may process data in the United States and other countries. PostHog stores analytics data in the European Union, but it is a US company and may access data from outside the EU. These companies use safeguards such as the EU Standard Contractual Clauses.</p>
 
 <h2>13. Changes</h2>
 <p>If this policy changes, I will update the date at the top. Significant changes will also be mentioned in the app's update notes.</p>
@@ -91,7 +93,7 @@
 <!-- ============================ TÜRKÇE ============================ -->
 <article lang="tr">
 <h1>Gizlilik Politikası</h1>
-<p class="muted">Yürürlük tarihi: 9 Aralık 2026</p>
+<p class="muted">Yürürlük tarihi: 2 Ocak 2027</p>
 
 <p>Seepwise, Ankara'da yaşayan bağımsız geliştirici Mert Gürcan'ın iPhone için yaptığı bir bulmaca oyunudur. Bu politika; uygulamanın hangi verileri kullandığını, bu verileri kimin işlediğini ve elinizdeki seçenekleri açıklar. Sorularınız için: <a href="mailto:seepwise.support@proton.me">seepwise.support@proton.me</a>.</p>
 
@@ -99,15 +101,15 @@
 <strong>Kısaca</strong>
 <ul>
   <li>Hesap yok. Uygulama adınızı ya da e-postanızı hiç sormaz.</li>
-  <li>İlerlemeniz, seriniz ve ayarlarınız iPhone'unuzda kalır.</li>
-  <li>Reklamları Google AdMob gösterir. Kullanım istatistiklerini Google Analytics for Firebase toplar.</li>
+  <li>İlerlemeniz, seriniz ve ayarlarınız iPhone'unuzda saklanır. Kullanım istatistikleri hangi bölümlerin oynandığını, kaç bölüm bitirdiğinizi ve güncel serinizi gösterir.</li>
+  <li>Reklamları Google AdMob gösterir. Kullanım istatistiklerini Google Analytics for Firebase ve PostHog toplar.</li>
   <li>Kişiselleştirilmiş reklam ve takip yalnızca siz izin verirseniz yapılır. Bu izni istediğiniz zaman değiştirebilirsiniz.</li>
   <li>Verilerinizi satmam.</li>
 </ul>
 </div>
 
 <h2>1. Yalnızca cihazınızda saklanan veriler</h2>
-<p>Bölüm ilerlemeniz, kusursuz mühürleriniz, günlük seriniz ve seri dondurma haklarınız, ayarlarınız, hatırlatma saatiniz ve indirilen günlük bulmacalar iPhone'unuzda saklanır. Bunlar bana gönderilmez. Uygulamayı silerseniz bu veriler de silinir. Apple'ın koşullarına göre iPhone yedeklerinize dahil olabilirler.</p>
+<p>Bölüm ilerlemeniz, kusursuz mühürleriniz, günlük seriniz ve seri dondurma haklarınız, ayarlarınız, hatırlatma saatiniz ve indirilen günlük bulmacalar iPhone'unuzda saklanır. Kayıtların kendisi gönderilmez. Ama 3. bölümde anlatılan kullanım istatistikleri hangi bölümlerin oynandığını, her kategoride kaç bölüm bitirdiğinizi ve güncel serinizi içerir. Uygulamayı silerseniz bu veriler de silinir. Apple'ın koşullarına göre iPhone yedeklerinize dahil olabilirler.</p>
 
 <h2>2. Reklamlar: Google AdMob</h2>
 <p>Seepwise ücretsizdir ve reklamlarla desteklenir. Üç tür reklam vardır: kendi seçtiğinizde izlediğiniz kısa video reklamlar (örneğin ipucu için), bölümler arasında çıkan reklamlar ve bölüm listesindeki banner. Bu reklamları Google AdMob (Google LLC / Google Ireland Ltd.) sağlar. Reklam göstermek, ölçmek ve sahteciliği önlemek için Google şunları toplayabilir:</p>
@@ -119,9 +121,11 @@
 </ul>
 <p>Reklamlar yalnızca şu durumda kişiselleştirilir: iOS isteminde takibe izin verirsiniz, Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre'deyseniz Google'ın onay formunda da onay verirsiniz. Aksi hâlde kişiselleştirilmemiş ya da sınırlı reklamlar görürsünüz. Ayrıntılar için: <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın, hizmetlerini kullanan site ve uygulamalardaki bilgileri nasıl kullandığı</a> ve <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>.</p>
 
-<h2>3. Analitik: Google Analytics for Firebase</h2>
-<p>Hangi bölümlerin fazla zor olduğunu, günlük bulmacanın yüklenip yüklenmediğini, reklamların ne sıklıkla çıktığını ve uygulamanın düzgün çalışıp çalışmadığını görmek için uygulama, Google Analytics for Firebase'e kullanım olayları gönderir. Örnekler: bir bölümün bitirilmesi, ipucu kullanılması, reklam izlenmesi, günlük bulmacanın yüklenmesi, tanıtımın bitirilmesi, Reklamları Kaldır'ın satın alınması.</p>
-<p>Firebase bu olaylarla birlikte şunları da toplar: uygulama örneği kimliği (bu kuruluma özgü rastgele bir kimlik), cihaz modeli, iOS ve uygulama sürümü, dil, IP adresinden çıkarılan ülke ve yaklaşık konum, oturum bilgileri. Bu veriler adınıza ya da herhangi bir hesaba bağlanmaz. AEA, Birleşik Krallık ve İsviçre'de analitik verilerin saklanması onay formundaki seçimlerinize göre yapılır. Analitik veriler en fazla 14 ay saklanır. Ayrıntılar: <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+<h2>3. Analitik: Google Analytics for Firebase ve PostHog</h2>
+<p>Hangi bölümlerin fazla zor olduğunu, günlük bulmacanın yüklenip yüklenmediğini, reklamların ne sıklıkla çıktığını ve uygulamanın düzgün çalışıp çalışmadığını görmek için uygulama aynı kullanım olaylarını iki hizmete gönderir: Google Analytics for Firebase ve PostHog (PostHog, Inc.). Örnekler: bir bölümün bitirilmesi, ipucu kullanılması, reklam izlenmesi, günlük bulmacanın yüklenmesi, tanıtımın bitirilmesi, Reklamları Kaldır'ın satın alınması. Her olayla birlikte her kategoride bitirdiğiniz bölüm sayısı, güncel seriniz, Reklamları Kaldır'a sahip olup olmadığınız ve takibe izin verip vermediğiniz de gider.</p>
+<p>Firebase bu olaylarla birlikte şunları da toplar: uygulama örneği kimliği (bu kuruluma özgü rastgele bir kimlik), cihaz modeli, iOS ve uygulama sürümü, dil, IP adresinden çıkarılan ülke ve yaklaşık konum, oturum bilgileri. Firebase verileri en fazla 14 ay saklanır. Ayrıntılar: <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+<p>PostHog şunları alır: bu kuruluma özgü rastgele bir kimlik, cihaz modeli, ekran boyutu, iOS ve uygulama sürümü, dil, saat dilimi, Wi-Fi mi hücresel ağ mı kullandığınız, oturum bilgileri ve uygulamanın ne zaman kurulduğu, güncellendiği, açıldığı ya da kapandığı. IP adresinizden yaklaşık konum (ülke, şehir ve posta kodu bölgesi gibi) çıkarır, ardından IP adresini siler. PostHog'da kullanıcı profili oluşturulmaz ve ekranınız kaydedilmez. Veriler Avrupa Birliği'ndeki sunucularda (Frankfurt, Almanya) iki yıl saklanır. Ayrıntılar: <a href="https://posthog.com/privacy">PostHog Gizlilik Politikası</a>.</p>
+<p>Bu verilerin hiçbiri adınıza ya da herhangi bir hesaba bağlanmaz. AEA, Birleşik Krallık ve İsviçre'de iki hizmet de onay formundaki seçimlerinize uyar: PostHog siz onay vermeden başlamaz, onayınızı geri alırsanız durur.</p>
 
 <h2>4. Satın almalar</h2>
 <p>Reklamları Kaldır satın alımını tamamen Apple yürütür. Ödeme bilgilerinizi ve Apple kimliğinizi hiçbir zaman görmem. Apple uygulamaya yalnızca bu ürüne sahip olup olmadığınızı bildirir. Analitiğe, ödeme bilgisi içermeyen ve satın alma yapıldığını gösteren bir olay gider. Ayrıntılar: <a href="https://www.apple.com/tr/legal/privacy/">Apple Gizlilik Politikası</a>.</p>
@@ -153,7 +157,7 @@
 <p>Seepwise genel kitleye yönelik bir oyundur, 13 yaşından küçük çocuklara yönelik değildir. Çocuklardan bilerek kişisel veri toplamam. Bir çocuğun bana kişisel bilgi gönderdiğini düşünüyorsanız bana yazın, silerim.</p>
 
 <h2>12. Yurt dışına aktarım</h2>
-<p>Google ve GitHub verileri ABD'de ve başka ülkelerde işleyebilir. Bu şirketler AB Standart Sözleşme Maddeleri gibi güvenceler kullanır.</p>
+<p>Google ve GitHub verileri ABD'de ve başka ülkelerde işleyebilir. PostHog analitik verileri Avrupa Birliği'nde saklar, ama bir ABD şirketidir ve verilere AB dışından erişebilir. Bu şirketler AB Standart Sözleşme Maddeleri gibi güvenceler kullanır.</p>
 
 <h2>13. Değişiklikler</h2>
 <p>Bu politika değişirse en üstteki tarihi güncellerim. Önemli değişiklikleri uygulamanın güncelleme notlarında da belirtirim.</p>
